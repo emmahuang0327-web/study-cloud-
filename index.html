@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6fb">
+  <meta name="description" content="把學習計畫、專注計時、科目紀錄與大耳狗陪伴放進一個柔軟的小小自習室">
+  <title>雲朵自習室｜Study with Cinnamoroll</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#today" aria-label="回到今日首頁">
+        <span class="brand-mark"><img src="assets/icon.svg" alt=""></span>
+        <span><strong>雲朵自習室</strong><small>study at your own pace</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar">✿</div>
+        <div class="profile-copy"><b id="sideNickname">學習旅人</b><small>今天也慢慢前進</small></div>
+        <button class="icon-button" data-go="settings" aria-label="設定">⚙</button>
+      </div>
+      <nav class="main-nav" aria-label="主要導覽">
+        <button class="nav-link active" data-page="today"><span class="nav-icon">⌂</span>今日首頁</button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▦</span>學習日曆</button>
+        <button class="nav-link" data-page="subjects"><span class="nav-icon">▤</span>學習中心</button>
+        <button class="nav-link" data-page="pet"><span class="nav-icon">♡</span>大耳狗陪伴</button>
+        <button class="nav-link" data-page="stats"><span class="nav-icon">▥</span>數據統計</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tiny-cloud"><span>☁</span><p>不用每天滿分<br>有前進就很棒了</p></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>個人設定</button>
+        <div class="version">YOUR LITTLE STUDY SPACE · 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><img src="assets/icon.svg" alt=""></span><strong>雲朵自習室</strong></div>
+        <div class="breadcrumbs"><span>我的空間</span><span class="crumb-dot">/</span><b id="pageCrumb">今日首頁</b></div>
+        <div class="top-actions">
+          <span class="connection-pill" id="connectionStatus"><i></i> 已儲存在此裝置</span>
+          <button class="btn btn-soft btn-small" id="installBtn" hidden>安裝網站</button>
+          <button class="avatar top-avatar" data-go="settings" aria-label="開啟個人設定">✿</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-today">
+        <div class="welcome-row">
+          <div><div class="eyebrow" id="todayDate">2026 年 12 月 17 日 星期四</div><h1><span id="greeting">今天也一起努力吧</span> <span class="wave">✧</span></h1><p class="subheading">不用急著追上誰，照著自己的步調前進就好</p></div>
+          <div class="mode-switch" aria-label="學習模式">
+            <button class="mode-button selected" data-mode="normal">正常</button><button class="mode-button" data-mode="light">輕鬆</button><button class="mode-button" data-mode="rest">休息</button>
+          </div>
+        </div>
+
+        <div class="exam-banner">
+          <div class="exam-copy"><span class="banner-tag">FINAL EXAM · 2027</span><h2>期末考倒數</h2><p>把大目標拆成今天的小步驟</p><div class="exam-dates"><span>1/18（一）</span><span>1/19（二）</span></div></div>
+          <div class="countdown-wrap"><div class="countdown-number" id="countdownDays">32</div><div class="countdown-label">天後迎接第一天考試</div><div class="countdown-mini" id="secondExamText">第二天考試：1 月 19 日</div></div>
+          <div class="banner-cloud cloud-one"></div><div class="banner-cloud cloud-two"></div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><span class="section-kicker">DAILY PROGRESS</span><h3>今日學習進度</h3></div><span class="date-chip" id="progressDate">12 / 17</span></div>
+            <div class="progress-main"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>完成率</small></div></div><div class="progress-info"><b id="progressCount">0 / 3 項必做任務</b><p id="progressHint">先完成一個小任務，讓今天開始有進度</p><div class="progress-track"><span id="progressBar"></span></div><div class="progress-legend"><span><i class="legend-dot blue"></i>必做完成</span><span><i class="legend-dot pale"></i>尚未完成</span></div></div></div>
+            <div class="metric-strip"><div><small>預計學習</small><b id="plannedTime">1 小時 45 分</b></div><div><small>實際學習</small><b id="actualTime">0 分鐘</b></div><div><small>累積星星</small><b><span id="starTotal">0</span> <span class="star">✦</span></b></div></div>
+          </article>
+
+          <article class="panel timer-panel">
+            <div class="panel-heading"><div><span class="section-kicker">FOCUS TIMER</span><h3>專注計時器</h3></div><span class="timer-status" id="timerStatus">準備開始</span></div>
+            <div class="timer-task" id="timerTaskName">選擇一項任務開始專注</div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-sub" id="timerSub">每一段專注，都是送給自己的禮物</div>
+            <div class="timer-controls"><button class="btn btn-primary" id="timerStart">開始專注</button><button class="btn btn-outline" id="timerReset">重設</button></div>
+            <div class="timer-presets"><button data-minutes="25">25 分鐘</button><button data-minutes="40">40 分鐘</button><button data-minutes="50">50 分鐘</button></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading task-heading"><div><span class="section-kicker">YOUR CHECKLIST</span><h3>今日學習任務</h3></div><div class="heading-actions"><button class="btn btn-outline btn-small" id="copyYesterday">複製昨天</button><button class="btn btn-primary btn-small" id="addTaskBtn">＋ 新增任務</button></div></div>
+            <div class="task-list" id="todayTaskList"></div>
+            <div class="task-footer"><span id="taskFooterText">今天還沒有安排任務</span><button class="text-button" data-go="calendar">前往學習日曆 →</button></div>
+          </section>
+
+          <aside class="right-stack">
+            <article class="panel pet-mini-panel">
+              <div class="panel-heading"><div><span class="section-kicker">YOUR STUDY BUDDY</span><h3>大耳狗在這裡</h3></div><span class="heart-small">♡</span></div>
+              <div class="pet-stage mini-stage"><div class="sparkle sparkle-a">✧</div><div class="pet-art" aria-label="白色長耳朵小狗插畫"><svg viewBox="0 0 220 160" role="img" aria-label="大耳狗風格白色小狗"><ellipse cx="47" cy="75" rx="25" ry="57" fill="#fff" stroke="#d7eaf1" stroke-width="2" transform="rotate(-17 47 75)"/><ellipse cx="173" cy="74" rx="25" ry="57" fill="#fff" stroke="#d7eaf1" stroke-width="2" transform="rotate(17 173 74)"/><ellipse cx="110" cy="91" rx="62" ry="52" fill="#fff" stroke="#d7eaf1" stroke-width="2"/><ellipse cx="88" cy="91" rx="4" ry="6" fill="#596d82"/><ellipse cx="132" cy="91" rx="4" ry="6" fill="#596d82"/><ellipse cx="110" cy="104" rx="5" ry="3.5" fill="#e6a8b5"/><path d="M101 111 Q110 119 119 111" fill="none" stroke="#8999a9" stroke-width="2" stroke-linecap="round"/><ellipse cx="73" cy="106" rx="10" ry="5" fill="#f7cbd4" opacity=".7"/><ellipse cx="147" cy="106" rx="10" ry="5" fill="#f7cbd4" opacity=".7"/><path d="M75 137 Q110 151 145 137" fill="none" stroke="#d4e8ef" stroke-width="3" stroke-linecap="round"/></svg></div><div class="sparkle sparkle-b">✦</div></div>
+              <p class="pet-quote" id="petQuote">「今天也要一起慢慢來喔！」</p><div class="pet-stats"><span>陪伴星星</span><b><span id="petStars">0</span> ✦</b></div><button class="btn btn-soft btn-full" data-go="pet">去找大耳狗玩</button>
+            </article>
+            <article class="panel leisure-panel"><div class="leisure-top"><div><span class="section-kicker">ME TIME</span><h3>留一點時間給自己</h3></div><span class="tea-icon">☕</span></div><p>休閒不是偷懶，是好好充電的一部分</p><div class="leisure-row"><span>今日休閒時間</span><b id="leisureTime">尚未安排</b></div><div id="leisureList"></div><button class="text-button" id="addLeisureBtn">＋ 安排休閒時間</button></article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><span class="section-kicker">PLAN YOUR DAYS</span><h1>學習日曆</h1><p class="subheading">把任務放進時間裡，也記得留白給生活</p></div><button class="btn btn-primary" id="calendarAddBtn">＋ 新增學習任務</button></div>
+        <div class="calendar-layout">
+          <section class="panel calendar-panel"><div class="calendar-toolbar"><div class="month-switch"><button class="icon-button" id="prevMonth" aria-label="上一個月">‹</button><h2 id="calendarMonth">2026 年 12 月</h2><button class="icon-button" id="nextMonth" aria-label="下一個月">›</button></div><div class="view-switch"><button class="selected" data-calendar-view="month">月</button><button data-calendar-view="week">週</button><button data-calendar-view="day">日</button></div></div><div id="calendarContent"></div><div class="calendar-legend"><span><i class="legend-dot blue"></i>有任務</span><span><i class="legend-dot coral"></i>考試</span><span><i class="legend-dot green"></i>已完成</span></div></section>
+          <aside class="panel day-detail"><div class="day-detail-head"><div><span class="section-kicker">SELECTED DAY</span><h3 id="selectedDateTitle">今日安排</h3></div><button class="icon-button" id="restoreDay" title="恢復預設安排">↺</button></div><div class="day-detail-sub" id="selectedDateSub">選取日期查看時間軸</div><div class="timeline" id="dayTimeline"></div><div class="day-actions"><button class="btn btn-outline btn-full" id="copySelectedDay">複製到其他日期</button><button class="btn btn-primary btn-full" id="addSelectedDayTask">＋ 新增當日任務</button></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-subjects">
+        <div class="page-heading"><div><span class="section-kicker">SUBJECT NOTEBOOK</span><h1>學習中心</h1><p class="subheading">每個科目都有自己的小小進度本</p></div><button class="btn btn-primary" id="addSubjectBtn">＋ 自訂科目</button></div>
+        <div class="subject-summary" id="subjectSummary"></div>
+        <div class="subject-layout"><div class="subject-list" id="subjectList"></div><section class="panel subject-detail" id="subjectDetail"><div class="empty-state"><div class="empty-illustration">▤</div><h3>選擇一個科目</h3><p>查看範圍、整理知識點與錯題紀錄</p></div></section></div>
+      </section>
+
+      <section class="page" id="page-pet">
+        <div class="page-heading"><div><span class="section-kicker">A LITTLE FRIEND</span><h1>大耳狗陪伴室</h1><p class="subheading">每完成一項任務，就收下一顆努力的星星</p></div><div class="star-total-card"><span>我的星星</span><b><span id="petPageStars">0</span> ✦</b></div></div>
+        <div class="pet-page-grid"><section class="panel pet-room"><div class="room-sky"><span class="room-cloud r-cloud-1"></span><span class="room-cloud r-cloud-2"></span><span class="room-star">✦</span><span class="room-star two">✧</span><div class="pet-big"><svg viewBox="0 0 300 230" role="img" aria-label="大耳狗風格白色小狗陪伴插畫"><ellipse cx="69" cy="104" rx="34" ry="86" fill="#fff" stroke="#d6eaf1" stroke-width="3" transform="rotate(-19 69 104)"/><ellipse cx="231" cy="104" rx="34" ry="86" fill="#fff" stroke="#d6eaf1" stroke-width="3" transform="rotate(19 231 104)"/><ellipse cx="150" cy="136" rx="89" ry="75" fill="#fff" stroke="#d6eaf1" stroke-width="3"/><ellipse cx="117" cy="135" rx="6" ry="8" fill="#596d82"/><ellipse cx="183" cy="135" rx="6" ry="8" fill="#596d82"/><ellipse cx="150" cy="152" rx="7" ry="5" fill="#e6a8b5"/><path d="M137 163 Q150 176 163 163" fill="none" stroke="#8999a9" stroke-width="3" stroke-linecap="round"/><ellipse cx="94" cy="155" rx="14" ry="8" fill="#f7cbd4" opacity=".75"/><ellipse cx="206" cy="155" rx="14" ry="8" fill="#f7cbd4" opacity=".75"/><path d="M94 199 Q150 221 206 199" fill="none" stroke="#d4e8ef" stroke-width="4" stroke-linecap="round"/></svg><div class="pet-nameplate">大耳狗 <small>今天也在陪你</small></div></div><div class="room-floor"></div></div><div class="pet-room-bottom"><div><span class="section-kicker">TODAY'S MESSAGE</span><p class="pet-main-message" id="petMainMessage">「你已經很努力了，休息一下也沒關係喔！」</p></div><button class="btn btn-primary" id="petEncourage">聽聽鼓勵的話</button></div></section>
+          <aside class="pet-side"><article class="panel star-card"><span class="section-kicker">YOUR COLLECTION</span><h3>努力星星</h3><div class="star-big">✦ <b id="petCollectionStars">0</b></div><p>完成每項任務獲得 5 顆星星</p><div class="star-progress"><div class="progress-track"><span id="giftProgress"></span></div><small id="giftNextText">下一份禮物還差 10 顆星星</small></div></article><article class="panel gifts-card"><div class="panel-heading"><div><span class="section-kicker">LITTLE PRESENTS</span><h3>互動禮物</h3></div></div><div id="giftList"></div></article><article class="panel pet-interaction"><h3>陪大耳狗做點什麼</h3><div class="interaction-buttons"><button data-pet-action="pat">摸摸頭</button><button data-pet-action="talk">說說話</button><button data-pet-action="hug">抱抱</button><button data-pet-action="cheer">一起加油</button></div><p id="interactionReply">選一個互動，大耳狗會回應你</p></article></aside></div>
+      </section>
+
+      <section class="page" id="page-stats">
+        <div class="page-heading"><div><span class="section-kicker">YOUR GROWTH</span><h1>數據統計</h1><p class="subheading">看看努力留下了哪些痕跡</p></div><button class="btn btn-outline" id="exportStatsBtn">匯出我的資料</button></div>
+        <div class="stats-cards" id="statsCards"></div>
+        <div class="stats-grid"><article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">STUDY HOURS</span><h3>每日學習時長</h3></div><span class="chart-caption">近 7 天</span></div><div class="bar-chart" id="dailyChart"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">SUBJECT MIX</span><h3>各科目學習時間</h3></div></div><div class="subject-bars" id="subjectChart"></div></article><article class="panel chart-panel wide-chart"><div class="panel-heading"><div><span class="section-kicker">ACCURACY TREND</span><h3>練習與模考正確率</h3></div></div><div class="accuracy-chart" id="accuracyChart"></div></article><article class="panel exam-progress-panel"><div class="panel-heading"><div><span class="section-kicker">EXAM CHECKLIST</span><h3>考試準備進度</h3></div></div><div id="examPrepList"></div></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><span class="section-kicker">MAKE IT YOURS</span><h1>個人設定</h1><p class="subheading">調整自習室，讓它更符合你的生活</p></div></div>
+        <div class="settings-grid"><section class="panel settings-panel"><h3>個人資料</h3><label class="field-label">自訂暱稱<input id="nicknameInput" maxlength="24" placeholder="輸入你想顯示的暱稱"></label><label class="field-label">第一天考試日期<input id="examDate1" type="date"></label><label class="field-label">第二天考試日期<input id="examDate2" type="date"></label><button class="btn btn-primary" id="saveSettings">儲存設定</button></section><section class="panel settings-panel"><h3>資料備份</h3><p>所有學習計畫、科目紀錄與星星都保存在目前使用的裝置瀏覽器中</p><div class="settings-actions"><button class="btn btn-outline" id="exportData">下載資料備份 JSON</button><label class="btn btn-outline upload-label">匯入資料備份<input type="file" id="importData" accept="application/json"></label></div><p class="muted-note">更換手機或瀏覽器前，請先匯出備份，再於新裝置匯入</p></section><section class="panel settings-panel"><h3>網站與隱私</h3><div class="setting-line"><span>離線支援</span><b id="offlineSetting">等待部署後啟用</b></div><div class="setting-line"><span>資料儲存</span><b>僅限本機瀏覽器</b></div><div class="setting-line"><span>帳號與雲端同步</span><b>目前未啟用</b></div><p class="muted-note">這是一個靜態 PWA，沒有把你的資料傳送到伺服器</p></section><section class="panel settings-panel"><h3>恢復與重設</h3><p>可以恢復選取日期的預設安排，或清除本機所有資料</p><button class="btn btn-danger" id="clearAllData">清除本機所有資料</button></section></div>
+      </section>
+
+      <footer class="footer-note"><span>☁</span> made for gentle progress · 不必完美，只要持續</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="app-dialog"><form id="taskForm" method="dialog"><div class="dialog-heading"><div><span class="section-kicker">PLAN A TASK</span><h2 id="taskDialogTitle">新增學習任務</h2></div><button class="icon-button" type="button" data-close-dialog="taskDialog">×</button></div><input type="hidden" id="taskId"><label class="field-label">任務名稱<input id="taskTitle" required maxlength="80" placeholder="例如：整理多項式運算錯題"></label><div class="form-two"><label class="field-label">科目<select id="taskSubject"></select></label><label class="field-label">任務類型<select id="taskKind"><option value="study">學習</option><option value="review">複習</option><option value="quiz">練習</option><option value="mock">模擬考</option><option value="break">休息</option><option value="leisure">休閒</option></select></label></div><div class="form-three"><label class="field-label">開始時間<input id="taskStart" type="time" value="19:00"></label><label class="field-label">結束時間<input id="taskEnd" type="time" value="19:40"></label><label class="field-label">預計分鐘<input id="taskMinutes" type="number" min="1" max="600" value="40"></label></div><label class="field-label">備註<textarea id="taskNote" rows="2" placeholder="想完成的章節、頁數或小目標"></textarea></label><label class="check-field"><input id="taskOptional" type="checkbox"> 設為選做任務（可跳過，不影響必做完成率）</label><div class="dialog-actions"><button class="btn btn-outline" type="button" data-close-dialog="taskDialog">取消</button><button class="btn btn-primary" type="submit">儲存任務</button></div></form></dialog>
+
+  <dialog id="recordDialog" class="app-dialog"><form id="recordForm" method="dialog"><div class="dialog-heading"><div><span class="section-kicker">STUDY LOG</span><h2>新增學習紀錄</h2></div><button class="icon-button" type="button" data-close-dialog="recordDialog">×</button></div><input type="hidden" id="recordSubject"><input type="hidden" id="recordId"><label class="field-label">紀錄標題<input id="recordTitle" required placeholder="例如：3-1 多項式運算練習"></label><div class="form-two"><label class="field-label">紀錄類型<select id="recordType"><option value="quiz">練習</option><option value="mock">模擬考</option></select></label><label class="field-label">日期<input type="date" id="recordDate" required></label><label class="field-label">學習分鐘<input type="number" id="recordMinutes" min="0" value="30"></label></div><label class="field-label">知識點與學習內容<textarea id="recordContent" rows="3" placeholder="今天整理了哪些觀念？"></textarea></label><label class="field-label">錯題與待加強<textarea id="recordMistakes" rows="3" placeholder="記錄錯誤原因、題號或容易混淆的地方"></textarea></label><label class="field-label">練習／模考正確率（選填）<input type="number" id="recordAccuracy" min="0" max="100" placeholder="0–100"></label><div class="dialog-actions"><button class="btn btn-outline" type="button" data-close-dialog="recordDialog">取消</button><button class="btn btn-primary" type="submit">儲存紀錄</button></div></form></dialog>
+
+  <dialog id="subjectDialog" class="app-dialog"><form id="subjectForm" method="dialog"><div class="dialog-heading"><div><span class="section-kicker">NEW SUBJECT</span><h2>新增自訂科目</h2></div><button class="icon-button" type="button" data-close-dialog="subjectDialog">×</button></div><label class="field-label">科目名稱<input id="newSubjectName" required maxlength="20" placeholder="例如：日文"></label><label class="field-label">學習範圍／目標<textarea id="newSubjectSyllabus" rows="3" placeholder="輸入章節或想學習的內容"></textarea></label><div class="dialog-actions"><button class="btn btn-outline" type="button" data-close-dialog="subjectDialog">取消</button><button class="btn btn-primary" type="submit">建立科目</button></div></form></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

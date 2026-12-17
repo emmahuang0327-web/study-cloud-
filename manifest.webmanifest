@@ -1,0 +1,16 @@
+{
+  "name": "雲朵自習室｜Study with Cinnamoroll",
+  "short_name": "雲朵自習室",
+  "description": "學習規劃、時間管理、自習打卡與大耳狗陪伴的個人學習空間",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7fbfd",
+  "theme_color": "#eaf6fb",
+  "icons": [
+    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
